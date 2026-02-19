@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Real-Time Word Counter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    textarea {
+      width: 100%;
+      max-width: 600px;
+      height: 150px;
+      padding: 15px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      resize: vertical;
+      transition: border 0.3s ease;
+    }
+
+    textarea:focus {
+      border-color: #7e57c2;
+      outline: none;
+    }
+
+    #wordCount {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    @media (max-width: 600px) {
+      textarea {
+        font-size: 14px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      #wordCount {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Type your text below:</h2>
+  <textarea id="textInput" placeholder="Start typing..."></textarea>
+  <div id="wordCount">Word count: 0</div>
+
+   <script>
+    const textarea = document.getElementById('textInput');
+    const wordCountDisplay = document.getElementById('wordCount');
+
+    function countWords(text) {
+      const words = text.trim().split(/\s+/);
+      return text.trim() === '' ? 0 : words.length;
+    }
+
+    textarea.addEventListener('input', function () {
+      const currentText = textarea.value;
+      const wordCount = countWords(currentText);
+      wordCountDisplay.textContent = `Word count: ${wordCount}`;
+    });
+  </script> 
+
+</body>
+
+</html>

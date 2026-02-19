@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color</title>
+    <style>
+        * {
+            background-color: rgb(177, 131, 155);
+        }
+
+        h2 {
+            color: burlywood;
+            text-align: center;
+        }
+
+        #box {
+            height: 200px;
+            width: 200px;
+            border: 1px solid black;
+            margin: 20px auto;
+            background-color: white;
+        }
+
+        button {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Color Changing Theme</h2>
+    <div id="box"></div>
+
+    <div style="text-align: center;">
+        <button onclick="changeColor('darkblue')">Blue</button>
+        <button onclick="changeColor('pink')">Pink</button>
+        <button onclick="changeColor('yellow')">Yellow</button>
+        <button onclick="reset()">Reset</button>
+        <button onclick="image()">Image</button>
+    </div>
+
+    <script src="./color changing.js"></script>
+
+</body>
+
+</html>

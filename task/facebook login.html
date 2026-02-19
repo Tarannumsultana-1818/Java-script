@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facebook DOB Dropdown</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #1877f2;
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .container {
+      background-color: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .dob-label {
+      font-size: 14px;
+      color: #606770;
+      margin-bottom: 12px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .dropdowns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    select {
+      padding: 8px 12px;
+      border: 1px solid #ccd0d5;
+      border-radius: 6px;
+      background-color: #fff;
+      font-size: 14px;
+      color: #1c1e21;
+      width: 100px;
+
+      /* Custom dropdown arrow */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px 12px;
+      padding-right: 30px;
+
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      text-align: center;
+
+      appearance: none; /* Keep for consistent custom arrow rendering */
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #1877f2;
+      box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Facebook Login</h1>
+
+  <div class="container">
+    <label class="dob-label">Date of Birth</label>
+    <div class="dropdowns">
+      <select id="day">
+        <option value="">Day</option>
+      </select>
+      <select id="month">
+        <option value="">Month</option>
+      </select>
+      <select id="year">
+        <option value="">Year</option>
+      </select>
+    </div>
+  </div>
+
+  <script>
+    // Populate Year
+    const yearSelect = document.getElementById('year');
+    for (let i = 1900; i <= 2025; i++) {
+      yearSelect.innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    // Populate Month
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthSelect = document.getElementById('month');
+    months.forEach((month, index) => {
+      monthSelect.innerHTML += `<option value="${index + 1}">${month}</option>`;
+    });
+
+    // Populate Day
+    const daySelect = document.getElementById('day');
+    for (let i = 1; i <= 31; i++) {
+      daySelect.innerHTML += `<option value="${i}">${i}</option>`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Gallery with Figure and Figcaption</title>
+</head>
+
+<body>
+
+    <!-- creating div with id as gallery -->
+    <div id="gallery"></div>
+
+    <script>
+        // Create <figure> element
+        const figure = document.createElement('figure');
+
+        // Create <img> element and set attributes
+        const img = document.createElement('img');
+        img.src = 'https://images.pexels.com/photos/1420440/pexels-photo-1420440.jpeg';
+        img.alt = 'myimg';
+        img.width = 300;
+        img.height = 200;
+
+        // Create <figcaption> element and set text
+        const figcaption = document.createElement('figcaption');
+        figcaption.textContent = 'my nature image';
+
+        // Append <img> and <figcaption> to <figure>
+        figure.appendChild(img);
+        figure.appendChild(figcaption);
+
+        // Append <figure> to the div with id="gallery"
+        const gallery = document.getElementById('gallery');
+        gallery.appendChild(figure);
+    </script>
+
+</body>
+
+</html>

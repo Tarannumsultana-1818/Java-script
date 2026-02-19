@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task on promises</title>
+</head>
+
+<body>
+    <script>
+
+        // 1. map(): Double each number in [2, 4, 6, 8].
+        const numbers = [2, 4, 6, 8];
+        const dbl = numbers.map(num => num * 2);
+        console.log(dbl);
+
+
+        // 2. map(): Convert ['deepika', 'sara', 'john'] to uppercase.
+        const names = ['deepika', 'sara', 'john'];
+        const upperNames = names.map(n => n.toUpperCase());
+        console.log(upperNames);
+
+
+        // 3. filter(): Filter marks ≥ 50 from [25, 45, 60, 75, 90].
+        const marks = [25, 45, 60, 75, 90];
+        const filtered = marks.filter(m => m >= 50);
+        console.log(filtered);
+
+        // 4. filter(): Filter words with length > 3 from ['apple', 'bat', 'cat', 'elephant'].
+        const words = ['apple', 'bat', 'cat', 'elephant'];
+        const withlength = words.filter(w => w.length > 3);
+        console.log(withlength);
+
+        // 5. reduce(): Find sum of [5, 10, 15]. 
+        const num = [5, 10, 15];
+        const sum = num.reduce((total, current) => total + current);
+        console.log(sum);
+
+        // 6. reduce(): Find total of prices [100, 200, 300].
+        const price = [100, 200, 300];
+        const total = price.reduce((total, current) => total + current);
+        console.log(total);
+
+        // 7. find(): Find first student age > 18 in [18, 19, 17, 20].
+        const age = [18, 19, 17, 20];
+        const firststudent = age.find(a => a > 18);
+        console.log(firststudent);
+
+        // 8. find(): Find first item starting with 'b' in ['pen', 'pencil', 'book', 'bag']. 
+        const item = ['pen', 'pencil', 'book', 'bag'];
+        const firstitem = item.find(i => i.startsWith('b'));
+        console.log(firstitem);
+
+        // 9. some(): Check if any age ≥ 18 in [12, 16, 10, 18]. 
+        const ages = [12, 16, 10, 18];
+        const isAdult = ages.some(age => age >= 18);
+        console.log(isAdult);
+
+        // 10. some(): Check if any amount > 500 in [100, 250, 150].
+        const amt = [100, 250, 150];
+        const amount = amt.some(a => a > 500);;
+        console.log(amount);
+
+        // 11. every(): Check if all ratings ≥ 4 in [4, 5, 5, 4]. 
+        const rating = [4, 5, 5, 4];
+        const allratings = rating.every(r => r >= 4);
+        console.log(allratings);
+
+        // 12. every(): Check if all ages ≥ 18 in [18, 20, 16, 19] .
+        const ags = [18, 20, 16, 19];
+        const allages = ags.every(a => a >= 18);
+        console.log(allages);
+
+        // 13. forEach(): Print each color from ['red', 'green', 'blue'] as 'Color: red'. 
+        let colors = ['red', 'green', 'blue'];
+        for (let color of colors) {
+            console.log('Color : ' + color);
+
+        }
+
+        // 14. forEach(): Print each fruit with index from ['apple', 'banana', 'mango'].
+        let fruits = ['apple', 'banana', 'mango'];
+
+        fruits.forEach((fruit, index) => {
+            console.log(index + ': ' + fruit);
+        });
+
+
+    </script>
+</body>
+
+</html>

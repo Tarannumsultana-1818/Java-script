@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storages</title>
+</head>
+
+<body>
+    <script>
+        // let cart = [];
+
+        // if (localStorage.getItem('cart')) {
+        //     cart = JSON.parse(localStorage.getItem('cart'));
+        // } else {
+        //     cart = [];
+        // }
+
+        // cart.push({ name: 'apple', quantity: 1 });
+
+
+        // localStorage.setItem('cart', JSON.stringify(cart));
+
+        // console.log(cart);
+
+
+
+        let n = ['n1','n2','n3'];
+    console.log(n);
+    // localStorage.setItem('n',n);
+    // let res = localStorage.getItem('n');
+    // console.log(res);
+    
+    //using json.stringyfy
+    localStorage.setItem('n', JSON.stringify(n))
+    // let res = localStorage.getItem('n');
+    // console.log(res);
+    // console.log(res[2]);
+
+    //using JSON.parse
+    let res = JSON.parse(localStorage.getItem('n'));
+    console.log(res);
+    console.log(res[0]);
+
+   if (localStorage.getItem('cart')) {
+            cart = JSON.parse(localStorage.getItem('cart'));
+        } else {
+            cart = [];
+        }
+
+cart.push({ name: 'apple', quantity: 1 });
+
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        console.log(cart);
+    </script>
+</body>
+
+</html>

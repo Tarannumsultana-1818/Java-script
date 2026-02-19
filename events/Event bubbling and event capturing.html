@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Bubbling and Capturing</title>
+    <style>
+        div {
+            border: 1px solid black;
+            margin: 10px;
+            height: 400px;
+            width: 400px;
+        }
+
+        #outer {
+            margin: 10px auto;
+            background-color: rgb(110, 17, 87);
+        }
+
+        #inner {
+            background-color: pink;
+            height: 200px;
+            width: 200px;
+            margin: 100px auto;
+        }
+        #btn{
+            height:50px;
+            width:100px;
+            background-color:rgb(40, 241, 184);
+            margin:10px auto;
+            border-radius: 5px;
+            text-align: center;
+            cursor:pointer;
+            color:white;
+        }
+        body{
+            background-color: rgb(81, 117, 129);
+            height:100px;
+        }
+    </style>
+</head>
+
+<body>
+   <div>
+     <div id="outer">
+        <div id="inner">
+            <button id="btn">🎨 Click Me</button>
+        </div>
+    </div>
+   </div>
+
+    <script>
+        const outer = document.getElementById('outer');
+        const inner = document.getElementById('inner');
+        const button = document.getElementById('btn');
+
+        // Bubbling phase
+        outer.addEventListener('click', () => {
+            alert('Outer DIV clicked ');
+        });
+
+        inner.addEventListener('click', () => {
+            alert('Inner DIV clicked ');
+        });
+
+        button.addEventListener('click', () => {
+            alert('Button clicked ');
+            // e.stopImmediatePropagation;
+        });
+        
+        button.addEventListener('click', () => {
+            alert('Button clicked ');
+        });
+
+    </script>
+</body>
+
+</html>
